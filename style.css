@@ -441,6 +441,20 @@ button:active {
   }
 }
 
+/* Small screens: keep the credit visible and clear of the Netlify badge */
+@media (max-width: 480px) {
+  .footer {
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .footer .credit {
+    display: none;
+  }
+  .footer .signature {
+    font-size: 1.25rem;
+  }
+}
+
 @media (max-width: 380px) {
   body {
     padding: 12px 8px 24px;
