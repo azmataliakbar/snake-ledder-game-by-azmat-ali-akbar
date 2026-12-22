@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snakes &amp; Ladders — Board Game</title>
+  <meta name="description" content="A colorful HD Snakes &amp; Ladders board game. Roll the dice, climb the ladders, avoid the snakes! Play with 1-4 players.">
+  <link rel="icon" type="image/png" href="snake1.png">
+
+  <!-- Open Graph / social link preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Snakes &amp; Ladders Game">
+  <meta property="og:title" content="Snakes &amp; Ladders Game by Azmat Ali Akbar">
+  <meta property="og:description" content="A colorful HD Snakes &amp; Ladders board game. Roll the dice, climb the ladders, avoid the snakes! Play with 1-4 players.">
+  <meta property="og:image" content="https://snake-ledder-game-by-azmat-ali-akbar.netlify.app/snake1.png">
+  <meta property="og:image:width" content="837">
+  <meta property="og:image:height" content="828">
+  <meta property="og:url" content="https://snake-ledder-game-by-azmat-ali-akbar.netlify.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Snakes &amp; Ladders Game by Azmat Ali Akbar">
+  <meta name="twitter:description" content="A colorful HD Snakes &amp; Ladders board game. Play with 1-4 players.">
+  <meta name="twitter:image" content="https://snake-ledder-game-by-azmat-ali-akbar.netlify.app/snake1.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1 class="title">Snakes <span class="amp">&amp;</span> Ladders</h1>
+      <p class="subtitle">Roll the dice, climb the ladders &mdash; but watch out for the snakes!</p>
+    </header>
+
+    <main class="layout">
+      <section class="board-section">
+        <div class="board-card">
+          <svg id="board" viewBox="0 0 1000 1000" role="img" aria-label="Snakes and Ladders game board"></svg>
+        </div>
+      </section>
+
+      <aside class="sidebar">
+        <div class="players" id="players"></div>
+
+        <div class="control-panel">
+          <div class="turn-indicator" id="turnIndicator">Player 1's turn</div>
+
+          <div class="dice" id="dice">
+            <div class="dice-face" id="diceFace"></div>
+          </div>
+
+          <button class="roll-btn" id="rollBtn">Roll Dice</button>
+          <button class="reset-btn" id="resetBtn">New Game</button>
+          <button class="mute-btn" id="muteBtn">Sound On</button>
+          <button class="mute-btn" id="playersBtn">Change Players</button>
+        </div>
+
+        <div class="message" id="message">Tap "Roll Dice" to start the game!</div>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <span class="credit">Idea By:</span>
+      <span class="signature">Azmat Ali</span>
+    </footer>
+  </div>
+
+  <div class="overlay setup-overlay show" id="setupOverlay">
+    <div class="win-card">
+      <div class="win-emoji">🎲</div>
+      <h2>Choose Players</h2>
+      <p>Select the number of players:</p>
+      <div class="player-options" id="playerOptions">
+        <button class="pcount" data-count="1">1 Player</button>
+        <button class="pcount active" data-count="2">2 Players</button>
+        <button class="pcount" data-count="3">3 Players</button>
+        <button class="pcount" data-count="4">4 Players</button>
+      </div>
+      <button class="play-again" id="startBtn">Start Game</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="confetti-layer" id="confetti"></div>
+    <div class="win-card">
+      <div class="win-emoji">🏆</div>
+      <h2 id="winText">Player 1 Wins!</h2>
+      <p id="winSub">Reached cell 100!</p>
+      <button class="play-again" id="playAgain">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
